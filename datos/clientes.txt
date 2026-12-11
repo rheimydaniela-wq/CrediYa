@@ -1,0 +1,4 @@
+# id;nombre;documento;correo;telefono
+1;Carlos Pérez;1102345678;carlos.perez@gmail.com;3001234567
+2;María Fernanda Díaz;1100987654;mafe.diaz@gmail.com;3109876543
+3;Jorge Martínez;1096543210;jorge.martinez@hotmail.com;3204567890

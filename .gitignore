@@ -1,0 +1,17 @@
+# Lo que genera Maven al compilar
+target/
+
+# Compilados sueltos
+bin/
+out/
+*.class
+
+# NetBeans / IntelliJ
+nbproject/private/
+nbactions.xml
+.idea/
+*.iml
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1922" viewBox="0 0 1900 1922">
+<rect x="0" y="0" width="1900" height="1922" fill="#ffffff"/>
+<text x="30" y="38" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="22" fill="#1f2d3d">CrediYa S.A.S. – Diagrama de clases</text>
+<text x="30" y="58" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="13" fill="#666">Sistema de cobros de cartera · Java 17 + MySQL (JDBC) · paquete raíz com.crediya</text>
+<rect x="25" y="70" width="155.20000000000002" height="22" fill="#f5f8fd" stroke="#9db5d6" stroke-width="1.3"/>
+<rect x="25" y="92" width="1850" height="607" fill="#f5f8fd" stroke="#9db5d6" stroke-width="1.3"/>
+<text x="36" y="86" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" font-weight="bold" fill="#444">com.crediya.modelo</text>
+<rect x="583.0" y="744" width="147.8" height="22" fill="#fffaf3" stroke="#d9b48a" stroke-width="1.3"/>
+<rect x="583.0" y="766" width="494" height="163" fill="#fffaf3" stroke="#d9b48a" stroke-width="1.3"/>
+<text x="594.0" y="760" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" font-weight="bold" fill="#444">com.crediya.vista</text>
+<rect x="1486" y="744" width="170.0" height="22" fill="#fafafa" stroke="#b5b5b5" stroke-width="1.3"/>
+<rect x="1486" y="766" width="370" height="129" fill="#fafafa" stroke="#b5b5b5" stroke-width="1.3"/>
+<text x="1497" y="760" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" font-weight="bold" fill="#444">com.crediya.archivos</text>
+<rect x="25" y="984" width="170.0" height="22" fill="#f5fbf5" stroke="#93c49a" stroke-width="1.3"/>
+<rect x="25" y="1006" width="1850" height="321" fill="#f5fbf5" stroke="#93c49a" stroke-width="1.3"/>
+<text x="36" y="1000" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" font-weight="bold" fill="#444">com.crediya.servicio</text>
+<rect x="25" y="1382" width="133.0" height="22" fill="#fbf7fc" stroke="#bfa0cc" stroke-width="1.3"/>
+<rect x="25" y="1404" width="1850" height="181" fill="#fbf7fc" stroke="#bfa0cc" stroke-width="1.3"/>
+<text x="36" y="1398" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" font-weight="bold" fill="#444">com.crediya.dao</text>
+<rect x="1130" y="1640" width="170.0" height="22" fill="#fafafa" stroke="#b5b5b5" stroke-width="1.3"/>
+<rect x="1130" y="1662" width="264" height="195" fill="#fafafa" stroke="#b5b5b5" stroke-width="1.3"/>
+<text x="1141" y="1656" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" font-weight="bold" fill="#444">com.crediya.conexion</text>
+<rect x="63.5" y="1640" width="192.20000000000002" height="22" fill="#fdf6f6" stroke="#d39b9b" stroke-width="1.3"/>
+<rect x="63.5" y="1662" width="737.5" height="225" fill="#fdf6f6" stroke="#d39b9b" stroke-width="1.3"/>
+<text x="74.5" y="1656" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" font-weight="bold" fill="#444">com.crediya.excepciones</text>
+<path d="M519.0,260 L519.0,227.0" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<path d="M1042.5,260 L1042.5,227.0" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<path d="M1510.0,260 L1510.0,227.0" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<path d="M519.0,227.0 L1510.0,227.0" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<path d="M1042.0,227.0 L1042.0,194" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polygon points="1042.0,194 1050.0,208.0 1034.0,208.0" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M390.0,504 L390.0,466.5" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M646.0,504 L646.0,466.5" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M390.0,466.5 L646.0,466.5" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M519.0,466.5 L519.0,429" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<polygon points="519.0,429 527.0,443.0 511.0,443.0" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M754,544 L904,544" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<text x="762" y="537" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">1</text>
+<text x="896" y="537" text-anchor="end" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">0..*</text>
+<text x="829.0" y="561" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333" font-style="italic">pide</text>
+<path d="M390.0,639 L390.0,669 L987.1,669 L987.1,582" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<text x="398.0" y="655" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">1</text>
+<text x="995.1" y="598" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">0..*</text>
+<text x="688.55" y="662" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333" font-style="italic">aprueba</text>
+<path d="M1181,300 L1402,300" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<text x="1189" y="293" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">1</text>
+<text x="1394" y="293" text-anchor="end" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">0..*</text>
+<text x="1291.5" y="317" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333" font-style="italic">recibe</text>
+<path d="M1181,560.5 L1440,560.5" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M1428.0,566.0 L1440,560.5 L1428.0,555.0" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<text x="1310.5" y="552.5" text-anchor="middle" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333" font-style="italic">estado</text>
+<path d="M751,846.5 L811,846.5" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<path d="M799.0,852.0 L811,846.5 L799.0,841.0" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M677.0,875 L677.0,1006" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M671.5,994.0 L677.0,1006 L682.5,994.0" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<text x="687.0" y="943.5" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11.5" fill="#555" font-style="italic">usa los 5 servicios</text>
+<path d="M718,1084 L645,1084" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M657.0,1078.5 L645,1084 L657.0,1089.5" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M1104,1084 L1032,1084" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M1044.0,1078.5 L1032,1084 L1044.0,1089.5" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M796.5,1054 L796.5,1036 L247.7,1036 L247.7,1054" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M242.2,1042.0 L247.7,1054 L253.2,1042.0" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M1595.5,1054 L1595.5,1036 L953.5,1036 L953.5,1054" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M948.0,1042.0 L953.5,1054 L959.0,1042.0" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M1733.5,1054 L1733.5,1018 L155.3,1018 L155.3,1054" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M149.8,1042.0 L155.3,1054 L160.8,1042.0" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M201.5,1162 L202.5,1427" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M196.95475646296757,1415.0208400079555 L202.5,1427 L207.95467814411728,1414.9793308695362" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M529.5,1162 L528.5,1427" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M523.0453218558827,1414.9793308695362 L528.5,1427 L534.0452435370324,1415.0208400079555" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M875.0,1196 L875.0,1427" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M869.5,1415.0 L875.0,1427 L880.5,1415.0" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M1261.0,1179 L1262.0,1427" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M1256.4516580085801,1415.0222747925056 L1262.0,1427 L1267.4515685845927,1414.9779203143764" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M1671.0,1006 L1671.0,895" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<path d="M1676.5,907.0 L1671.0,895 L1665.5,907.0" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<text x="1681.0" y="953.5" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11.5" fill="#555" font-style="italic">reescriben los .txt</text>
+<path d="M202.5,1484 L202.5,1563" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<path d="M528.5,1484 L528.5,1563" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<path d="M875.0,1501 L875.0,1563" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<path d="M1262.0,1501 L1262.0,1563" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<path d="M202.5,1563 L1664.0,1563" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<path d="M1664.0,1563 L1664.0,1535" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polygon points="1664.0,1535 1672.0,1549.0 1656.0,1549.0" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M1333.7,1585 L1333.7,1685" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<path d="M1328.18,1673.0 L1333.68,1685 L1339.18,1673.0" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<text x="1343.68" y="1617" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="11.5" fill="#555" font-style="italic">todos los DAO piden la conexión</text>
+<path d="M433.0,1762 L432.5,1732" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<polygon points="432.5,1732 440.7321900529927,1745.8647411418824 424.7344118123591,1746.1313707792265" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M182.0,1837 L182.0,1814.5" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M432.5,1837 L432.5,1814.5" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M683.0,1837 L683.0,1814.5" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M182.0,1814.5 L683.0,1814.5" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M433.0,1814.5 L433.0,1792" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<polygon points="433.0,1792 441.0,1806.0 425.0,1806.0" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.3"/>
+<rect x="934" y="120" width="216" height="74" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M938,120 H1146 Q1150,120 1150,124 V167 H934 V124 Q934,120 938,120 Z" fill="#dbe7f7" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="1042.0" y="141" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12">«interface»</text>
+<text x="1042.0" y="160" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">Exportable</text>
+<text x="944" y="185" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ toLineaArchivo(): String</text>
+<rect x="422" y="260" width="194" height="169" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M426,260 H612 Q616,260 616,264 V307 H422 V264 Q422,260 426,260 Z" fill="#dbe7f7" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="519.0" y="281" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12">«abstract»</text>
+<text x="519.0" y="300" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold" font-style="italic">Persona</text>
+<text x="432" y="325" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- id: int</text>
+<text x="432" y="342" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- nombre: String</text>
+<text x="432" y="359" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- documento: String</text>
+<text x="432" y="376" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- correo: String</text>
+<line x1="422" y1="385" x2="616" y2="385" stroke="#3b3b3b" stroke-width="1"/>
+<text x="432" y="403" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" font-style="italic">+ getTipo(): String</text>
+<text x="432" y="420" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" font-style="italic">+ mostrarInfo(): String</text>
+<rect x="282" y="504" width="216" height="135" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M286,504 H494 Q498,504 498,508 V534 H282 V508 Q282,504 286,504 Z" fill="#dbe7f7" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="390.0" y="527" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">Empleado</text>
+<text x="292" y="552" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- rol: String</text>
+<text x="292" y="569" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- salario: double</text>
+<line x1="282" y1="578" x2="498" y2="578" stroke="#3b3b3b" stroke-width="1"/>
+<text x="292" y="596" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ getTipo(): String</text>
+<text x="292" y="613" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ mostrarInfo(): String</text>
+<text x="292" y="630" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ toLineaArchivo(): String</text>
+<rect x="538" y="504" width="216" height="118" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M542,504 H750 Q754,504 754,508 V534 H538 V508 Q538,504 542,504 Z" fill="#dbe7f7" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="646.0" y="527" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">Cliente</text>
+<text x="548" y="552" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- telefono: String</text>
+<line x1="538" y1="561" x2="754" y2="561" stroke="#3b3b3b" stroke-width="1"/>
+<text x="548" y="579" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ getTipo(): String</text>
+<text x="548" y="596" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ mostrarInfo(): String</text>
+<text x="548" y="613" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ toLineaArchivo(): String</text>
+<rect x="904" y="260" width="277" height="322" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M908,260 H1177 Q1181,260 1181,264 V290 H904 V264 Q904,260 908,260 Z" fill="#dbe7f7" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="1042.5" y="283" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">Prestamo</text>
+<text x="914" y="308" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- id: int</text>
+<text x="914" y="325" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- clienteId: int</text>
+<text x="914" y="342" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- empleadoId: int</text>
+<text x="914" y="359" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- monto: double</text>
+<text x="914" y="376" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- interes: double</text>
+<text x="914" y="393" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- cuotas: int</text>
+<text x="914" y="410" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- fechaInicio: LocalDate</text>
+<text x="914" y="427" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- estado: EstadoPrestamo</text>
+<text x="914" y="444" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- saldoPendiente: double</text>
+<line x1="904" y1="453" x2="1181" y2="453" stroke="#3b3b3b" stroke-width="1"/>
+<text x="914" y="471" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ getMontoTotal(): double</text>
+<text x="914" y="488" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ getValorCuota(): double</text>
+<text x="914" y="505" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ getTotalPagado(): double</text>
+<text x="914" y="522" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ getFechaVencimiento(): LocalDate</text>
+<text x="914" y="539" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ estaVencido(): boolean</text>
+<text x="914" y="556" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ estaAtrasado(): boolean</text>
+<text x="914" y="573" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ toLineaArchivo(): String</text>
+<rect x="1402" y="260" width="216" height="135" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M1406,260 H1614 Q1618,260 1618,264 V290 H1402 V264 Q1402,260 1406,260 Z" fill="#dbe7f7" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="1510.0" y="283" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">Pago</text>
+<text x="1412" y="308" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- id: int</text>
+<text x="1412" y="325" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- prestamoId: int</text>
+<text x="1412" y="342" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- fechaPago: LocalDate</text>
+<text x="1412" y="359" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">- monto: double</text>
+<line x1="1402" y1="368" x2="1618" y2="368" stroke="#3b3b3b" stroke-width="1"/>
+<text x="1412" y="386" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ toLineaArchivo(): String</text>
+<rect x="1440" y="515" width="138" height="91" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M1444,515 H1574 Q1578,515 1578,519 V562 H1440 V519 Q1440,515 1444,515 Z" fill="#dbe7f7" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="1509.0" y="536" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12">«enumeration»</text>
+<text x="1509.0" y="555" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">EstadoPrestamo</text>
+<text x="1450" y="580" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">PENDIENTE</text>
+<text x="1450" y="597" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">PAGADO</text>
+<rect x="603" y="818" width="148" height="57" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M607,818 H747 Q751,818 751,822 V848 H603 V822 Q603,818 607,818 Z" fill="#fbe3c8" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="677.0" y="841" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">MenuPrincipal</text>
+<text x="613" y="866" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ iniciar(): void</text>
+<rect x="811" y="784" width="246" height="125" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M815,784 H1053 Q1057,784 1057,788 V831 H811 V788 Q811,784 815,784 Z" fill="#fbe3c8" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="934.0" y="805" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12">«utilidad»</text>
+<text x="934.0" y="824" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">ConsolaUtil</text>
+<text x="821" y="849" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" text-decoration="underline">+ leerTexto(String): String</text>
+<text x="821" y="866" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" text-decoration="underline">+ leerEntero(String): int</text>
+<text x="821" y="883" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" text-decoration="underline">+ leerDecimal(String): double</text>
+<text x="821" y="900" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" text-decoration="underline">+ leerFecha(String): LocalDate</text>
+<rect x="1506" y="784" width="330" height="91" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M1510,784 H1832 Q1836,784 1836,788 V831 H1506 V788 Q1506,784 1510,784 Z" fill="#e6e6e6" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="1671.0" y="805" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12">«utilidad»</text>
+<text x="1671.0" y="824" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">ArchivoUtil</text>
+<text x="1516" y="849" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" text-decoration="underline">+ guardar(archivo, columnas, datos): void</text>
+<text x="1516" y="866" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" text-decoration="underline">+ leer(archivo): List&lt;String&gt;</text>
+<rect x="86" y="1054" width="231" height="108" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M90,1054 H313 Q317,1054 317,1058 V1084 H86 V1058 Q86,1054 90,1054 Z" fill="#d5efd8" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="201.5" y="1077" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">ClienteService</text>
+<text x="96" y="1102" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ registrar(...): Cliente</text>
+<text x="96" y="1119" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ listar(): List&lt;Cliente&gt;</text>
+<text x="96" y="1136" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ buscarPorId(int): Cliente</text>
+<text x="96" y="1153" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ sincronizarArchivo(): void</text>
+<rect x="414" y="1054" width="231" height="108" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M418,1054 H641 Q645,1054 645,1058 V1084 H414 V1058 Q414,1054 418,1054 Z" fill="#d5efd8" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="529.5" y="1077" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">EmpleadoService</text>
+<text x="424" y="1102" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ registrar(...): Empleado</text>
+<text x="424" y="1119" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ listar(): List&lt;Empleado&gt;</text>
+<text x="424" y="1136" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ buscarPorId(int): Empleado</text>
+<text x="424" y="1153" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ sincronizarArchivo(): void</text>
+<rect x="718" y="1054" width="314" height="142" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M722,1054 H1028 Q1032,1054 1032,1058 V1084 H718 V1058 Q718,1054 722,1054 Z" fill="#d5efd8" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="875.0" y="1077" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">PrestamoService</text>
+<text x="728" y="1102" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ crear(...): Prestamo</text>
+<text x="728" y="1119" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ listar(): List&lt;Prestamo&gt;</text>
+<text x="728" y="1136" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ listarPorCliente(int): List&lt;Prestamo&gt;</text>
+<text x="728" y="1153" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ buscarPorId(int): Prestamo</text>
+<text x="728" y="1170" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ cambiarEstado(...): Prestamo</text>
+<text x="728" y="1187" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ sincronizarArchivo(): void</text>
+<rect x="1104" y="1054" width="314" height="125" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M1108,1054 H1414 Q1418,1054 1418,1058 V1084 H1104 V1058 Q1104,1054 1108,1054 Z" fill="#d5efd8" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="1261.0" y="1077" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">PagoService</text>
+<text x="1114" y="1102" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ registrarPago(...): Prestamo</text>
+<text x="1114" y="1119" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ historialPorPrestamo(int): List&lt;Pago&gt;</text>
+<text x="1114" y="1136" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ listarTodos(): List&lt;Pago&gt;</text>
+<text x="1114" y="1153" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ totalPagado(int): double</text>
+<text x="1114" y="1170" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ sincronizarArchivo(): void</text>
+<rect x="1492" y="1054" width="345" height="176" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M1496,1054 H1833 Q1837,1054 1837,1058 V1084 H1492 V1058 Q1492,1054 1496,1054 Z" fill="#d5efd8" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="1664.5" y="1077" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">ReporteService</text>
+<text x="1502" y="1102" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ prestamosActivos(): List&lt;Prestamo&gt;</text>
+<text x="1502" y="1119" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ prestamosPagados(): List&lt;Prestamo&gt;</text>
+<text x="1502" y="1136" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ prestamosVencidos(): List&lt;Prestamo&gt;</text>
+<text x="1502" y="1153" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ prestamosAtrasados(): List&lt;Prestamo&gt;</text>
+<text x="1502" y="1170" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ clientesMorosos(): List&lt;Cliente&gt;</text>
+<text x="1502" y="1187" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ totalCarteraPendiente(): double</text>
+<text x="1502" y="1204" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ prestamosPorEmpleado(): Map&lt;String, Long&gt;</text>
+<text x="1502" y="1221" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ deudaPorCliente(): Map&lt;String, Double&gt;</text>
+<rect x="1616" y="1255" width="96" height="47" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M1620,1255 H1708 Q1712,1255 1712,1259 V1302 H1616 V1259 Q1616,1255 1620,1255 Z" fill="#d5efd8" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="1664.0" y="1276" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12">«utilidad»</text>
+<text x="1664.0" y="1295" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">Validador</text>
+<rect x="64" y="1427" width="277" height="57" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M68,1427 H337 Q341,1427 341,1431 V1457 H64 V1431 Q64,1427 68,1427 Z" fill="#ecdcf2" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="202.5" y="1450" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">ClienteDAO</text>
+<text x="74" y="1475" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ existeDocumento(String): boolean</text>
+<rect x="390" y="1427" width="277" height="57" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M394,1427 H663 Q667,1427 667,1431 V1457 H390 V1431 Q390,1427 394,1427 Z" fill="#ecdcf2" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="528.5" y="1450" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">EmpleadoDAO</text>
+<text x="400" y="1475" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ existeDocumento(String): boolean</text>
+<rect x="718" y="1427" width="314" height="74" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M722,1427 H1028 Q1032,1427 1032,1431 V1457 H718 V1431 Q718,1427 722,1427 Z" fill="#ecdcf2" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="875.0" y="1450" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">PrestamoDAO</text>
+<text x="728" y="1475" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ listarPorCliente(int): List&lt;Prestamo&gt;</text>
+<text x="728" y="1492" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ actualizarEstadoYSaldo(...): void</text>
+<rect x="1082" y="1427" width="360" height="74" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M1086,1427 H1438 Q1442,1427 1442,1431 V1457 H1082 V1431 Q1082,1427 1086,1427 Z" fill="#ecdcf2" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="1262.0" y="1450" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">PagoDAO</text>
+<text x="1092" y="1475" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ listarPorPrestamo(int): List&lt;Pago&gt;</text>
+<text x="1092" y="1492" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ registrarPagoYActualizarPrestamo(...): void</text>
+<rect x="1537" y="1427" width="254" height="108" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M1541,1427 H1787 Q1791,1427 1791,1431 V1474 H1537 V1431 Q1537,1427 1541,1427 Z" fill="#ecdcf2" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="1664.0" y="1448" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12">«interface»</text>
+<text x="1664.0" y="1467" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">GenericDAO&lt;T&gt;</text>
+<text x="1547" y="1492" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ insertar(T): void</text>
+<text x="1547" y="1509" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ listar(): List&lt;T&gt;</text>
+<text x="1547" y="1526" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5">+ buscarPorId(int): Optional&lt;T&gt;</text>
+<rect x="1150" y="1685" width="224" height="152" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M1154,1685 H1370 Q1374,1685 1374,1689 V1732 H1150 V1689 Q1150,1685 1154,1685 Z" fill="#e6e6e6" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="1262.0" y="1706" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12">«utilidad»</text>
+<text x="1262.0" y="1725" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">ConexionBD</text>
+<text x="1160" y="1750" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" text-decoration="underline">- URL: String</text>
+<text x="1160" y="1767" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" text-decoration="underline">- USUARIO: String</text>
+<text x="1160" y="1784" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" text-decoration="underline">- CLAVE: String</text>
+<line x1="1150" y1="1793" x2="1374" y2="1793" stroke="#3b3b3b" stroke-width="1"/>
+<text x="1160" y="1811" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" text-decoration="underline">+ getConexion(): Connection</text>
+<text x="1160" y="1828" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12.5" text-decoration="underline">+ probarConexion(): boolean</text>
+<rect x="381" y="1685" width="103" height="47" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M385,1685 H480 Q484,1685 484,1689 V1732 H381 V1689 Q381,1685 385,1685 Z" fill="#e6e6e6" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="432.5" y="1706" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="12">«java.lang»</text>
+<text x="432.5" y="1725" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">Exception</text>
+<rect x="356" y="1762" width="154" height="30" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M360,1762 H506 Q510,1762 510,1766 V1792 H356 V1766 Q356,1762 360,1762 Z" fill="#f6d6d6" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="433.0" y="1785" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">CrediYaException</text>
+<rect x="84" y="1837" width="196" height="30" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M88,1837 H276 Q280,1837 280,1841 V1867 H84 V1841 Q84,1837 88,1837 Z" fill="#f6d6d6" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="182.0" y="1860" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">DatoInvalidoException</text>
+<rect x="305" y="1837" width="255" height="30" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M309,1837 H556 Q560,1837 560,1841 V1867 H305 V1841 Q305,1837 309,1837 Z" fill="#f6d6d6" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="432.5" y="1860" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">EntidadNoEncontradaException</text>
+<rect x="585" y="1837" width="196" height="30" rx="4" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.2"/>
+<path d="M589,1837 H777 Q781,1837 781,1841 V1867 H585 V1841 Q585,1837 589,1837 Z" fill="#f6d6d6" stroke="#3b3b3b" stroke-width="1.2"/>
+<text x="683.0" y="1860" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" font-weight="bold">PagoInvalidoException</text>
+<path d="M1256,796 H1470 L1482,808 V859 H1256 Z" fill="#fffde7" stroke="#8d8a6a" stroke-width="1.1"/>
+<path d="M1470,796 V808 H1482" fill="none" stroke="#8d8a6a" stroke-width="1.1"/>
+<text x="1266" y="817" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">Guarda en datos/:</text>
+<text x="1266" y="834" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">empleados.txt, clientes.txt,</text>
+<text x="1266" y="851" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">prestamos.txt y pagos.txt</text>
+<path d="M1482,827.5 L1506,827.5" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<path d="M880,1715 H1043 L1055,1727 V1795 H880 Z" fill="#fffde7" stroke="#8d8a6a" stroke-width="1.1"/>
+<path d="M1043,1715 V1727 H1055" fill="none" stroke="#8d8a6a" stroke-width="1.1"/>
+<text x="890" y="1736" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">Base de datos MySQL:</text>
+<text x="890" y="1753" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">crediya_db</text>
+<text x="890" y="1770" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">(empleados, clientes,</text>
+<text x="890" y="1787" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333"> prestamos, pagos)</text>
+<path d="M1055,1755.0 L1150,1755.0" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<text x="1501.5" y="1682" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="13" fill="#222">Cómo leer las flechas</text>
+<path d="M1501.5,1710 L1561.5,1710" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<polygon points="1561.5,1710 1547.5,1718.0 1547.5,1702.0" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.3"/>
+<text x="1576.5" y="1714" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">herencia (extends)</text>
+<path d="M1501.5,1738 L1561.5,1738" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<polygon points="1561.5,1738 1547.5,1746.0 1547.5,1730.0" fill="#ffffff" stroke="#3b3b3b" stroke-width="1.3"/>
+<text x="1576.5" y="1742" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">implementa una interfaz</text>
+<path d="M1501.5,1766 L1561.5,1766" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<text x="1576.5" y="1770" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">asociación (con multiplicidad)</text>
+<path d="M1501.5,1794 L1561.5,1794" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<path d="M1549.5,1799.5 L1561.5,1794 L1549.5,1788.5" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<text x="1576.5" y="1798" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">tiene / usa a la otra clase</text>
+<path d="M1501.5,1822 L1561.5,1822" fill="none" stroke="#3b3b3b" stroke-width="1.3" stroke-dasharray="7,5"/>
+<path d="M1549.5,1827.5 L1561.5,1822 L1549.5,1816.5" fill="none" stroke="#3b3b3b" stroke-width="1.3"/>
+<text x="1576.5" y="1826" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#333">depende de (la usa por dentro)</text>
+<text x="1501.5" y="1854" text-anchor="start" font-family="'Segoe UI', 'DejaVu Sans', Arial, sans-serif" font-size="12" fill="#555">Subrayado = static · cursiva = abstracto</text>
+</svg>

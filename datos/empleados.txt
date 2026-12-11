@@ -1,0 +1,3 @@
+# id;nombre;documento;rol;correo;salario
+1;Laura Gómez;1098765432;Asesor;laura.gomez@crediya.com;2800000.0
+2;Andrés Rojas;1095123456;Cobrador;andres.rojas@crediya.com;2300000.0

@@ -1,0 +1,5 @@
+# id;cliente_id;empleado_id;monto;interes;cuotas;fecha_inicio;estado;saldo_pendiente
+1;1;1;1000000.0;10.0;10;2026-09-01;PENDIENTE;990000.0
+2;2;2;2000000.0;5.0;6;2026-05-15;PENDIENTE;700000.0
+3;3;1;500000.0;8.0;4;2026-03-10;PAGADO;0.0
+4;1;2;3000000.0;12.0;12;2026-12-01;PENDIENTE;3360000.0
