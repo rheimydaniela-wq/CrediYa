@@ -3,7 +3,7 @@
 Programa de consola en Java para manejar los **empleados, clientes, préstamos y pagos** de CrediYa S.A.S., que hasta ahora llevaba todo en hojas de cálculo.
 La información se guarda en **MySQL (JDBC)** y además en **archivos `.txt`** dentro de la carpeta `datos/`.
 
-**Autora:** Mariangel Jaimes – Campuslands
+**Autora:** Heimy Daniela Romero Pinto – Campuslands
 
 ---
 
