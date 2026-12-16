@@ -31,10 +31,12 @@ public class ReporteService {
         this.clienteService = clienteService;
     }
 
-    /** Activos = los que todavía tienen saldo (PENDIENTE). */
+    /** Activos = los que todavía tienen saldo (PENDIENTE, ACTIVO o MORA). */
     public List<Prestamo> prestamosActivos() throws CrediYaException {
         return prestamoService.listar().stream()
-                .filter(p -> p.getEstado() == EstadoPrestamo.PENDIENTE)
+                .filter(p -> p.getEstado() == EstadoPrestamo.PENDIENTE
+                        || p.getEstado() == EstadoPrestamo.ACTIVO
+                        || p.getEstado() == EstadoPrestamo.MORA)
                 .collect(Collectors.toList());
     }
 
@@ -90,7 +92,8 @@ public class ReporteService {
      */
     public Map<String, Long> prestamosPorEmpleado() throws CrediYaException {
         return prestamoService.listar().stream()
-                .collect(Collectors.groupingBy(p -> p.getEmpleadoNombre() + " (#" + p.getEmpleadoId() + ")",
+                .collect(Collectors.groupingBy(p -> p.getEmpleadoNombre()
+                                + (p.getEmpleadoId() == 0 ? "" : " (#" + p.getEmpleadoId() + ")"),
                         TreeMap::new, Collectors.counting()));
     }
 

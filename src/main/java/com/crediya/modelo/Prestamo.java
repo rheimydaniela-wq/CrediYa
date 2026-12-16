@@ -23,6 +23,8 @@ public class Prestamo implements Exportable {
     private double monto;
     private double interes;         // en porcentaje: 10 significa 10%
     private int cuotas;             // una cuota por mes
+    private Double interesMensual;
+    private Integer plazoMeses;
     private LocalDate fechaInicio;
     private EstadoPrestamo estado;
     private double saldoPendiente;  // lo que le falta pagar al cliente
@@ -57,11 +59,35 @@ public class Prestamo implements Exportable {
         this.saldoPendiente = saldoPendiente;
     }
 
+    /** Para el flujo de Gestión de Préstamos y Cálculo de Intereses Mensuales. */
+    public Prestamo(int id, int clienteId, double monto, double interesMensual,
+                    int plazoMeses, String estado) {
+        this.id = id;
+        this.clienteId = clienteId;
+        this.clienteNombre = "Cliente #" + clienteId;
+        this.empleadoNombre = "Sin asignar";
+        this.monto = monto;
+        this.interes = interesMensual;
+        this.cuotas = plazoMeses;
+        this.interesMensual = interesMensual;
+        this.plazoMeses = plazoMeses;
+        this.fechaInicio = LocalDate.now();
+        this.estado = EstadoPrestamo.desdeTexto(estado);
+        this.saldoPendiente = this.estado == EstadoPrestamo.PAGADO ? 0 : calcularTotalAPagar();
+    }
+
     // ---------- Cálculos ----------
 
     /** Lo que se prestó más el interés. */
     public double getMontoTotal() {
+        if (esPrestamoMensual()) {
+            return redondear(calcularTotalAPagar());
+        }
         return redondear(monto + (monto * interes / 100));
+    }
+
+    public double calcularTotalAPagar() {
+        return monto + (monto * getInteresMensual() / 100 * getPlazoMeses());
     }
 
     public double getValorCuota() {
@@ -75,12 +101,12 @@ public class Prestamo implements Exportable {
 
     /** Última fecha para terminar de pagar: inicio + tantos meses como cuotas. */
     public LocalDate getFechaVencimiento() {
-        return fechaInicio.plusMonths(cuotas);
+        return fechaInicio.plusMonths(getPlazoMeses());
     }
 
-    /** Vencido: ya pasó la fecha final y todavía está PENDIENTE. */
+    /** Vencido: ya pasó la fecha final y el préstamo todavía no está pagado. */
     public boolean estaVencido() {
-        return estado == EstadoPrestamo.PENDIENTE
+        return estado != EstadoPrestamo.PAGADO
                 && getFechaVencimiento().isBefore(LocalDate.now());
     }
 
@@ -111,13 +137,13 @@ public class Prestamo implements Exportable {
         return String.format(
                 "Préstamo #%d | Cliente: %s | Empleado: %s | Monto: $%,.2f | Interés: %.2f%% | "
                 + "Cuotas: %d de $%,.2f | Total: $%,.2f | Saldo: $%,.2f | Inicio: %s | Vence: %s | Estado: %s",
-                id, clienteNombre, empleadoNombre, monto, interes, cuotas, getValorCuota(),
+                id, clienteNombre, empleadoNombre, monto, getInteresMensual(), getPlazoMeses(), getValorCuota(),
                 getMontoTotal(), saldoPendiente, fechaInicio, getFechaVencimiento(), estado);
     }
 
     @Override
     public String toLineaArchivo() {
-        return id + ";" + clienteId + ";" + empleadoId + ";" + monto + ";" + interes + ";"
+        return id + ";" + clienteId + ";" + (empleadoId == 0 ? "" : empleadoId) + ";" + monto + ";" + interes + ";"
                 + cuotas + ";" + fechaInicio + ";" + estado + ";" + saldoPendiente;
     }
 
@@ -125,7 +151,10 @@ public class Prestamo implements Exportable {
     public void setId(int id) { this.id = id; }
 
     public int getClienteId() { return clienteId; }
+    public void setClienteId(int clienteId) { this.clienteId = clienteId; }
+
     public int getEmpleadoId() { return empleadoId; }
+    public void setEmpleadoId(int empleadoId) { this.empleadoId = empleadoId; }
 
     public String getClienteNombre() { return clienteNombre; }
     public void setClienteNombre(String clienteNombre) { this.clienteNombre = clienteNombre; }
@@ -134,13 +163,43 @@ public class Prestamo implements Exportable {
     public void setEmpleadoNombre(String empleadoNombre) { this.empleadoNombre = empleadoNombre; }
 
     public double getMonto() { return monto; }
+    public void setMonto(double monto) { this.monto = monto; }
+
     public double getInteres() { return interes; }
+    public void setInteres(double interes) { this.interes = interes; }
+
+    public double getInteresMensual() {
+        return interesMensual == null ? interes : interesMensual;
+    }
+
+    public void setInteresMensual(double interesMensual) {
+        this.interesMensual = interesMensual;
+        this.interes = interesMensual;
+    }
+
     public int getCuotas() { return cuotas; }
+    public void setCuotas(int cuotas) { this.cuotas = cuotas; }
+
+    public int getPlazoMeses() {
+        return plazoMeses == null ? cuotas : plazoMeses;
+    }
+
+    public void setPlazoMeses(int plazoMeses) {
+        this.plazoMeses = plazoMeses;
+        this.cuotas = plazoMeses;
+    }
+
     public LocalDate getFechaInicio() { return fechaInicio; }
+    public void setFechaInicio(LocalDate fechaInicio) { this.fechaInicio = fechaInicio; }
 
     public EstadoPrestamo getEstado() { return estado; }
     public void setEstado(EstadoPrestamo estado) { this.estado = estado; }
+    public void setEstado(String estado) { this.estado = EstadoPrestamo.desdeTexto(estado); }
 
     public double getSaldoPendiente() { return saldoPendiente; }
     public void setSaldoPendiente(double saldoPendiente) { this.saldoPendiente = redondear(saldoPendiente); }
+
+    private boolean esPrestamoMensual() {
+        return interesMensual != null && plazoMeses != null;
+    }
 }

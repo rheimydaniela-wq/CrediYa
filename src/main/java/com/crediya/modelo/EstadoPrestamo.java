@@ -1,10 +1,20 @@
 package com.crediya.modelo;
 
+import java.util.Locale;
+
 /**
- * Los dos estados que puede tener un préstamo. Usé enum y no un String para no
- * terminar con "Pagado", "pagado" y "PAGADO" mezclados en la base de datos.
+ * Estados admitidos por los préstamos nuevos y por el flujo de cartera anterior.
  */
 public enum EstadoPrestamo {
     PENDIENTE,
-    PAGADO
+    ACTIVO,
+    PAGADO,
+    MORA;
+
+    public static EstadoPrestamo desdeTexto(String estado) {
+        if (estado == null || estado.isBlank()) {
+            throw new IllegalArgumentException("El estado del préstamo no puede estar vacío.");
+        }
+        return valueOf(estado.trim().toUpperCase(Locale.ROOT));
+    }
 }

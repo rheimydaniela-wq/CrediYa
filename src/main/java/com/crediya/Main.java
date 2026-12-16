@@ -8,6 +8,7 @@ import com.crediya.dao.PrestamoDAO;
 import com.crediya.excepciones.CrediYaException;
 import com.crediya.servicio.ClienteService;
 import com.crediya.servicio.EmpleadoService;
+import com.crediya.servicio.GestorPrestamos;
 import com.crediya.servicio.PagoService;
 import com.crediya.servicio.PrestamoService;
 import com.crediya.servicio.ReporteService;
@@ -40,6 +41,7 @@ public class Main {
         EmpleadoService empleadoService = new EmpleadoService(empleadoDAO);
         ClienteService clienteService = new ClienteService(clienteDAO);
         PrestamoService prestamoService = new PrestamoService(prestamoDAO, clienteService, empleadoService);
+        GestorPrestamos gestorPrestamos = new GestorPrestamos(prestamoDAO);
         PagoService pagoService = new PagoService(pagoDAO, prestamoService);
         ReporteService reporteService = new ReporteService(prestamoService, clienteService);
 
@@ -56,7 +58,8 @@ public class Main {
             System.out.println("Aviso: " + e.getMessage());
         }
 
-        new MenuPrincipal(empleadoService, clienteService, prestamoService, pagoService, reporteService)
+        new MenuPrincipal(empleadoService, clienteService, prestamoService, pagoService, reporteService,
+                gestorPrestamos)
                 .iniciar();
     }
 }

@@ -13,15 +13,27 @@ La información se guarda en **MySQL (JDBC)** y además en **archivos `.txt`** d
 |---|---|
 | **Empleados** | Registrar, listar y buscar por id (id, nombre, documento, rol, correo, salario) |
 | **Clientes** | Registrar, listar y ver los préstamos de un cliente |
-| **Préstamos** | Crear un préstamo (cliente + empleado que lo aprueba), calcular solo el total con interés y la cuota mensual, cambiar el estado entre PENDIENTE y PAGADO |
+| **Préstamos** | Crear un préstamo (cliente + empleado que lo aprueba), calcular el total y la cuota mensual, cambiar el estado entre PENDIENTE y PAGADO |
+| **Gestión mensual** | Registrar en memoria préstamos con interés mensual, listarlos, buscarlos por estado (ACTIVO, PAGADO o MORA) y guardarlos en MySQL |
 | **Pagos** | Registrar abonos (el saldo baja solo y si llega a 0 el préstamo pasa a PAGADO), ver el histórico por préstamo o completo |
 | **Reportes** | Préstamos activos, vencidos, con cuotas atrasadas y pagados; clientes morosos; total de cartera; préstamos por empleado; deuda por cliente. Todos hechos con lambdas y Stream API |
 | **Archivos** | Consultar desde el menú lo que quedó guardado en cada `.txt` |
 
 ### Cómo se calcula
 
+En el flujo anterior se mantiene el cálculo de interés total una sola vez. La opción
+**Gestión mensual de préstamos** usa la fórmula del examen:
+
 ```
-Total a pagar  = monto + (monto × interés / 100)      interés simple, se cobra una vez
+Total a pagar = monto + (monto × interés mensual / 100 × plazo en meses)
+```
+
+Ejemplo: 500.000 al 2,5 % mensual durante 6 meses → total 575.000.
+
+El cálculo histórico sigue siendo:
+
+```
+Total anterior = monto + (monto × interés / 100)      interés simple, se cobra una vez
 Cuota mensual  = total a pagar / número de cuotas
 Vencimiento    = fecha de inicio + número de cuotas (en meses)
 Vencido        = sigue PENDIENTE y ya pasó la fecha de vencimiento
@@ -45,9 +57,12 @@ Ejemplo: 1.000.000 al 10 % en 10 cuotas → total 1.100.000, cuota de 110.000.
 
 ### 1. Crear la base de datos
 Abrir `sql/crediya_db.sql` en MySQL Workbench y ejecutarlo completo (el rayo).
-Crea la base `crediya_db`, las 4 tablas y unos datos de ejemplo.
+Crea la base `crediya_db`, las 4 tablas y datos de ejemplo. También agrega clientes
+con id 4 y 5 para probar el nuevo flujo mensual.
 
 > El script borra las tablas si ya existen, así que sirve para volver a empezar desde cero.
+> **Atención:** ejecutar el script elimina y vuelve a crear las tablas y sus datos; haz
+> copia de seguridad antes si necesitas conservar información existente.
 
 ### 2. Poner el usuario y la clave de MySQL
 En `src/main/java/com/crediya/conexion/ConexionBD.java`:
@@ -75,6 +90,24 @@ mvn compile exec:java -Ddb.usuario=root -Ddb.clave=MiClave
 ```
 
 > El programa se debe ejecutar desde la carpeta del proyecto para que los `.txt` queden en `CrediYa/datos/` (NetBeans y VS Code ya lo hacen así).
+
+### Probar Gestión mensual de préstamos
+
+En el menú principal selecciona **8. Gestión mensual de préstamos**:
+
+1. Registra el préstamo con id `1`, cliente `5`, monto `500000`, interés mensual `2.5`,
+   plazo `6` y estado `Activo`. El total mostrado debe ser `575000.00`.
+2. Usa **Listar préstamos** y busca por los estados `Activo`, `Pagado` y `Mora`.
+3. Para validar datos inválidos, intenta registrar otro préstamo con monto `0`, plazo `0`,
+   interés negativo o un estado distinto de esos tres; el menú debe mostrar un error.
+4. Selecciona **Guardar préstamo en MySQL** e indica el id registrado. El DAO usa un
+   `PreparedStatement` y el id definitivo lo asigna MySQL para evitar colisiones con
+   préstamos existentes. Requiere que el cliente exista; el script deja el cliente 5
+   disponible.
+
+Los préstamos de esta opción se mantienen en memoria durante la sesión hasta que se
+guarden expresamente. Los módulos anteriores de empleados, clientes, préstamos, pagos
+y reportes siguen disponibles sin cambios en su flujo.
 
 ---
 
@@ -183,9 +216,10 @@ Están en `datos/`. Se reescriben cada vez que se registra o cambia algo, y tamb
 1. Columna nueva `prestamos.saldo_pendiente`, para saber lo que se debe sin sumar los pagos cada vez.
 2. `documento` es `UNIQUE` en empleados y clientes.
 3. `NOT NULL` y `CHECK` para que no entren campos vacíos, montos negativos ni cuotas en 0.
-4. `estado` tiene `DEFAULT 'PENDIENTE'` y solo acepta `PENDIENTE` o `PAGADO`.
+4. `estado` conserva `PENDIENTE` y admite también `ACTIVO`, `PAGADO` y `MORA`.
 5. `pagos.monto` quedó en `DECIMAL(12,2)` igual que `prestamos.monto` (con `DECIMAL(10,2)` no cabía un abono grande).
-6. Datos de ejemplo con un caso de cada tipo: préstamo atrasado, vencido, pagado y al día.
+6. `interes_mensual` y `plazo_meses` registran los parámetros del cálculo mensual; `empleado_id` puede ser nulo en este flujo.
+7. Datos de ejemplo con un caso de cada tipo: préstamo atrasado, vencido, pagado y al día, además de clientes de prueba 4 y 5.
 
 ---
 
@@ -203,7 +237,7 @@ Están en `datos/`. Se reescriben cada vez que se registra o cambia algo, y tamb
 | Lambdas y Stream API | `ReporteService`: `filter`, `map`, `sorted`, `groupingBy`, `counting`, `summingDouble`, `mapToDouble().sum()` |
 | Excepciones | `CrediYaException`, `DatoInvalidoException`, `EntidadNoEncontradaException`, `PagoInvalidoException` |
 | SOLID | Cada clase hace una sola cosa (menú, lógica, SQL, archivos); los servicios reciben sus DAO por el constructor desde `Main` |
-| Patrones | **DAO** para el acceso a datos y organización por **capas**: vista → servicio → dao |
+| Patrones | **DAO** para el acceso a datos y organización por **capas**: vista → servicio → dao. El flujo mensual reutiliza `PrestamoDAO` |
 
 ---
 

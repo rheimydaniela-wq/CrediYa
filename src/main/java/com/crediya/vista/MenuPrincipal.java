@@ -12,6 +12,7 @@ import com.crediya.modelo.Persona;
 import com.crediya.modelo.Prestamo;
 import com.crediya.servicio.ClienteService;
 import com.crediya.servicio.EmpleadoService;
+import com.crediya.servicio.GestorPrestamos;
 import com.crediya.servicio.PagoService;
 import com.crediya.servicio.PrestamoService;
 import com.crediya.servicio.ReporteService;
@@ -36,15 +37,17 @@ public class MenuPrincipal {
     private final PrestamoService prestamoService;
     private final PagoService pagoService;
     private final ReporteService reporteService;
+    private final GestorPrestamos gestorPrestamos;
 
     public MenuPrincipal(EmpleadoService empleadoService, ClienteService clienteService,
                          PrestamoService prestamoService, PagoService pagoService,
-                         ReporteService reporteService) {
+                         ReporteService reporteService, GestorPrestamos gestorPrestamos) {
         this.empleadoService = empleadoService;
         this.clienteService = clienteService;
         this.prestamoService = prestamoService;
         this.pagoService = pagoService;
         this.reporteService = reporteService;
+        this.gestorPrestamos = gestorPrestamos;
     }
 
     public void iniciar() {
@@ -58,6 +61,7 @@ public class MenuPrincipal {
             System.out.println("5. Reportes");
             System.out.println("6. Ver empleados y clientes juntos");
             System.out.println("7. Consultar archivos .txt");
+            System.out.println("8. Gestión mensual de préstamos");
             System.out.println("0. Salir");
             opcion = leerEntero("Elige una opción: ");
 
@@ -69,6 +73,7 @@ public class MenuPrincipal {
                 case 5 -> menuReportes();
                 case 6 -> ejecutar(this::verPersonas);
                 case 7 -> menuArchivos();
+                case 8 -> menuPrestamosMensuales();
                 case 0 -> System.out.println("\nHasta pronto.");
                 default -> System.out.println("Opción no válida.");
             }
@@ -158,6 +163,62 @@ public class MenuPrincipal {
             case 3 -> ejecutar(this::cambiarEstado);
             default -> { }
         }
+    }
+
+    private void menuPrestamosMensuales() {
+        int opcion;
+        do {
+            titulo("GESTIÓN MENSUAL DE PRÉSTAMOS");
+            System.out.println("1. Registrar préstamo");
+            System.out.println("2. Listar préstamos");
+            System.out.println("3. Buscar préstamos por estado");
+            System.out.println("4. Guardar préstamo en MySQL");
+            System.out.println("0. Volver al menú principal");
+            opcion = leerEntero("Opción: ");
+            switch (opcion) {
+                case 1 -> ejecutar(this::registrarPrestamoMensual);
+                case 2 -> ejecutar(() -> imprimirLista(
+                        gestorPrestamos.listarPrestamos(), "No hay préstamos registrados en esta sesión."));
+                case 3 -> ejecutar(() -> {
+                    String estado = leerTexto("Estado (Activo, Pagado o Mora): ");
+                    imprimirLista(gestorPrestamos.buscarPorEstado(estado),
+                            "No hay préstamos con ese estado.");
+                });
+                case 4 -> ejecutar(this::guardarPrestamoMensual);
+                case 0 -> { }
+                default -> System.out.println("Opción no válida.");
+            }
+        } while (opcion != 0);
+    }
+
+    private void registrarPrestamoMensual() throws CrediYaException {
+        int id = leerEntero("Id del préstamo: ");
+        int clienteId = leerEntero("Id del cliente: ");
+        double monto = leerDecimal("Monto: ");
+        double interesMensual = leerDecimal("Interés mensual (%): ");
+        int plazoMeses = leerEntero("Plazo en meses: ");
+        String estadoTexto = leerTexto("Estado (Activo, Pagado o Mora): ");
+        EstadoPrestamo estado;
+        try {
+            estado = EstadoPrestamo.desdeTexto(estadoTexto);
+        } catch (IllegalArgumentException e) {
+            throw new DatoInvalidoException("El estado debe ser Activo, Pagado o Mora.");
+        }
+        Prestamo prestamo = new Prestamo(
+                id, clienteId, monto, interesMensual, plazoMeses, estado.name());
+        gestorPrestamos.registrarPrestamo(prestamo);
+        System.out.printf("%nPréstamo registrado. Total a pagar: $%,.2f%n", prestamo.calcularTotalAPagar());
+    }
+
+    private void guardarPrestamoMensual() throws CrediYaException {
+        int id = leerEntero("Id del préstamo registrado en esta sesión: ");
+        Prestamo prestamo = gestorPrestamos.listarPrestamos().stream()
+                .filter(actual -> actual.getId() == id)
+                .findFirst()
+                .orElseThrow(() -> new DatoInvalidoException(
+                        "No hay un préstamo con id " + id + " en la lista de esta sesión."));
+        gestorPrestamos.guardarPrestamoEnBD(prestamo);
+        System.out.println("Préstamo guardado en MySQL con id " + prestamo.getId() + ".");
     }
 
     private void crearPrestamo() throws CrediYaException {

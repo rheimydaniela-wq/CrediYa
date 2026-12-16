@@ -21,7 +21,7 @@ public class PrestamoDAO implements GenericDAO<Prestamo> {
             "SELECT p.*, c.nombre AS cliente_nombre, e.nombre AS empleado_nombre "
             + "FROM prestamos p "
             + "JOIN clientes c ON p.cliente_id = c.id "
-            + "JOIN empleados e ON p.empleado_id = e.id ";
+            + "LEFT JOIN empleados e ON p.empleado_id = e.id ";
 
     @Override
     public void insertar(Prestamo p) throws SQLException {
@@ -42,6 +42,34 @@ public class PrestamoDAO implements GenericDAO<Prestamo> {
             try (ResultSet rs = ps.getGeneratedKeys()) {
                 if (rs.next()) {
                     p.setId(rs.getInt(1));
+                }
+            }
+        }
+    }
+
+    /** Inserta un préstamo mensual sin empleado asociado, usando IDs MySQL como en los demás DAO. */
+    public void insertarPrestamoMensual(Prestamo p) throws SQLException {
+        String sql = "INSERT INTO prestamos (cliente_id, empleado_id, monto, interes, cuotas, "
+                + "fecha_inicio, estado, saldo_pendiente, interes_mensual, plazo_meses) "
+                + "VALUES (?, NULL, ?, ?, ?, ?, ?, ?, ?, ?)";
+        try (Connection con = ConexionBD.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setInt(1, p.getClienteId());
+            ps.setDouble(2, p.getMonto());
+            ps.setDouble(3, p.getInteresMensual());
+            ps.setInt(4, p.getPlazoMeses());
+            ps.setDate(5, Date.valueOf(p.getFechaInicio()));
+            ps.setString(6, p.getEstado().name());
+            ps.setDouble(7, p.getMontoTotal());
+            ps.setDouble(8, p.getInteresMensual());
+            ps.setInt(9, p.getPlazoMeses());
+            ps.executeUpdate();
+
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                if (rs.next()) {
+                    p.setId(rs.getInt(1));
+                } else {
+                    throw new SQLException("MySQL no devolvió el id del préstamo guardado.");
                 }
             }
         }
@@ -95,18 +123,25 @@ public class PrestamoDAO implements GenericDAO<Prestamo> {
     }
 
     private Prestamo mapear(ResultSet rs) throws SQLException {
-        return new Prestamo(
+        int empleadoId = rs.getInt("empleado_id");
+        Prestamo prestamo = new Prestamo(
                 rs.getInt("id"),
                 rs.getInt("cliente_id"),
-                rs.getInt("empleado_id"),
+                empleadoId,
                 rs.getString("cliente_nombre"),
-                rs.getString("empleado_nombre"),
+                rs.getString("empleado_nombre") == null ? "Sin asignar" : rs.getString("empleado_nombre"),
                 rs.getDouble("monto"),
                 rs.getDouble("interes"),
                 rs.getInt("cuotas"),
                 rs.getDate("fecha_inicio").toLocalDate(),
                 // en la tabla el estado es texto; con valueOf vuelve a ser el enum
-                EstadoPrestamo.valueOf(rs.getString("estado").toUpperCase()),
+                EstadoPrestamo.desdeTexto(rs.getString("estado")),
                 rs.getDouble("saldo_pendiente"));
+        double interesMensual = rs.getDouble("interes_mensual");
+        if (!rs.wasNull()) {
+            prestamo.setInteresMensual(interesMensual);
+            prestamo.setPlazoMeses(rs.getInt("plazo_meses"));
+        }
+        return prestamo;
     }
 }
